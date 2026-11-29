@@ -376,7 +376,6 @@
     document.getElementById("tagline").textContent =
       path ? t(leadFor(path)) : t(UI.tagline);
     document.getElementById("chooseDoor").textContent = t(UI.chooseDoor);
-    document.getElementById("doorHint").textContent = t(UI.doorHint);
     document.getElementById("reg").textContent = t(D.product.category) || t(D.product.countryOfManufacture);
     document.getElementById("disclaimer").textContent = t(D.product.disclaimer);
     document.getElementById("back").textContent = t(UI.backToDoors);
