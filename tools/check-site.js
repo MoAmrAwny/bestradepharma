@@ -232,6 +232,9 @@ async function main() {
     process.exit(1);
   }
   console.log(`All ${passed} checks passed.`);
+  // Pages loaded from a live site can leave keep-alive connections and timers
+  // open, which would keep Node running after the checks are done.
+  process.exit(0);
 }
 
 main().catch((e) => {
