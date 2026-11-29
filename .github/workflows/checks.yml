@@ -1,0 +1,50 @@
+name: Checks
+
+# Runs on every pull request, before anything reaches main (and so production).
+# Builds the site exactly as production does, prints the QR codes, scans them
+# back, and opens every page. See tools/check-site.js for the full list.
+#
+# To block merging when this fails: Settings → Branches → add a rule for
+# `main` → "Require status checks to pass" → select "Site and QR codes".
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Site and QR codes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+
+      # Same build as production (no BASE_PATH: bestradepharma.com serves from /).
+      - name: Build
+        run: node build.js
+
+      # Generate the print-ready QR codes and scan each one back with a real decoder.
+      - name: Generate and scan QR codes
+        run: |
+          sudo apt-get install -y -qq zbar-tools > /dev/null
+          pip install --quiet segno
+          python3 tools/make_qr.py
+          : > qr/decoded.txt
+          for png in qr/*.png; do
+            code=$(basename "$png" .png)
+            echo "$code $(zbarimg --quiet --raw "$png" | tr -d '\r\n')" >> qr/decoded.txt
+          done
+          cat qr/decoded.txt
+
+      - name: Check pages, links, JavaScript and QR targets
+        run: node tools/check-site.js --qr qr/decoded.txt
