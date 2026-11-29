@@ -63,6 +63,33 @@ npx serve dist
 The build lists every product page it wrote and flags the ones still missing a
 pack photo.
 
+## Checks before merging
+
+`.github/workflows/checks.yml` runs on every pull request. It builds the site
+exactly as production does, generates the QR codes, scans each one back with a
+real decoder, then opens every page and fails if:
+
+- a QR code does not decode to `<baseUrl>/p/<code>`, or that path (as printed,
+  without the trailing slash) does not open the right product page
+- any page does not load, or a page throws a JavaScript error
+- a product page has no pack photo, no product name, or an empty leaflet
+- a link, image, font or script points at a file that does not exist
+
+Run the same checks locally (QR scanning runs in CI only):
+
+```bash
+npm run check
+```
+
+To check a deployed copy, such as a Cloudflare preview:
+
+```bash
+node tools/check-site.js --url https://<branch>.<project>.pages.dev
+```
+
+To stop a failing pull request from being merged: Settings → Branches → add a
+rule for `main` → Require status checks to pass → select **Site and QR codes**.
+
 ## Editing text
 
 - Company pages, header, footer, phone numbers, address, timeline: `src/site.json`.

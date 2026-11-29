@@ -6,6 +6,7 @@
   "scripts": {
     "build": "node build.js",
     "serve": "node build.js && npx --yes serve dist",
+    "check": "node build.js && node tools/check-site.js",
     "qr": "python3 tools/make_qr.py"
   },
   "devDependencies": {
