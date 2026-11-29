@@ -9,8 +9,7 @@
       "group": "device",
       "order": 3,
       "color": "#0E7C9A",
-      "patients": 3000,
-      "sourceNote": true,
+      "patients": 12000,
       "category": {
         "ar": "القولون",
         "en": "Colon"

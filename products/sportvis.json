@@ -9,8 +9,7 @@
       "group": "device",
       "order": 2,
       "color": "#094aa0",
-      "patients": 3000,
-      "sourceNote": true,
+      "patients": 6000,
       "category": {
         "ar": "الأوتار والأربطة",
         "en": "Tendons & ligaments"

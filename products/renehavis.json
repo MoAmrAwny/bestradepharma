@@ -9,8 +9,7 @@
       "group": "device",
       "order": 1,
       "color": "#0B56B5",
-      "patients": 21000,
-      "sourceNote": true,
+      "patients": 32000,
       "category": {
         "ar": "الركبة والفخذ",
         "en": "Knee & hip"

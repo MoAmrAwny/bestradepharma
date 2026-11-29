@@ -596,6 +596,7 @@ function buildLeaflet(p, products) {
     BACK_EN: T("en", "back"),
     BACK_AR_HREF: pageUrl("ar", "products"),
     BACK_EN_HREF: pageUrl("en", "products"),
+    PACK: p.image ? `<div class="leaflet-pack">${media("en", p, "lg")}</div>` : "",
   });
 
   const primary = site.defaultLang;
