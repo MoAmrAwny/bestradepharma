@@ -9,8 +9,7 @@
       "group": "supplement",
       "order": 4,
       "color": "#052B5E",
-      "patients": 33000,
-      "sourceNote": true,
+      "patients": 70000,
       "category": {
         "ar": "مكمّل غذائي · أكياس",
         "en": "Food supplement · sachets"

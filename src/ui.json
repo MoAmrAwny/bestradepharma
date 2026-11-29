@@ -1,6 +1,6 @@
 {
   "pageTitle": {
-    "ar": "يوسيبي — نشرة المنتج",
+    "ar": "يوسيباي — نشرة المنتج",
     "en": "Yucebii — product leaflet"
   },
   "tagline": {
@@ -10,10 +10,6 @@
   "chooseDoor": {
     "ar": "ما الذي جاء بك إلى هنا؟",
     "en": "What brings you here?"
-  },
-  "doorHint": {
-    "ar": "اختر واحدًا. يمكنك تغييره في أي وقت.",
-    "en": "Pick one. You can change it any time."
   },
   "secWhat": {
     "ar": "عن هذا المنتج",

@@ -2,7 +2,7 @@
   "data": {
     "product": {
       "name": {
-        "ar": "يوسيبي",
+        "ar": "يوسيباي",
         "en": "Yucebii"
       },
       "category": {
@@ -19,6 +19,7 @@
       },
       "group": "supplement",
       "order": 6,
+      "patients": 6000,
       "color": "#083F88",
       "straplineClaimId": "ucii-vs-glucosamine",
       "capsulesPerPack": 30,
