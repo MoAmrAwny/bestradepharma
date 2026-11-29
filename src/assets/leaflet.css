@@ -225,3 +225,7 @@ body.reg-pain .card .plate{aspect-ratio:16/9}
   .ev{padding:18px 17px 15px}
   .other td:last-child{padding-inline-start:8px}
 }
+/* pack photo on the landing view */
+.leaflet-pack{position:relative;height:clamp(240px,34vw,380px);margin:28px 0 8px;background:var(--band);border:1px solid var(--line);border-radius:8px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.leaflet-pack .pimg{padding:28px}
+body[data-path] .leaflet-pack{display:none}

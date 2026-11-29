@@ -9,8 +9,7 @@
       "group": "supplement",
       "order": 5,
       "color": "#C2413A",
-      "patients": 0,
-      "sourceNote": true,
+      "patients": 65000,
       "category": {
         "ar": "مكمّل غذائي · أقراص",
         "en": "Food supplement · tablets"
