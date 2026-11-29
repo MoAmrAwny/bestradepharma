@@ -1,0 +1,13 @@
+// Cloudflare Worker "bestradepharma": serves the static site built into dist/.
+// Build command: node build.js
+{
+  "name": "bestradepharma",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get dist/404.html (with a 404 status) instead of an empty page.
+    "not_found_handling": "404-page",
+    // /p/<code> -> /p/<code>/ . Printed QR codes have no trailing slash.
+    "html_handling": "auto-trailing-slash"
+  }
+}
